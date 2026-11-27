@@ -30,27 +30,27 @@ loadFont({ family: "Teko Latin", url: staticFile("fonts/teko-latin-600-normal.wo
 loadFont({ family: "Teko Devanagari", url: staticFile("fonts/teko-devanagari-600-normal.woff2"), weight: "600" });
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const smooth = Easing.bezier(0.33, 0, 0.67, 1);
 const snap = Easing.out(Easing.cubic);
 const toFrame = (s: number) => Math.round(s * FPS);
 
 const ENTER_FRAMES = 7;
 const EXIT_FRAMES = 3;
 
-// Steady "camera" move over the whole shot, like a slider or gimbal.
+// Steady "camera" move over the whole shot, like a slider or gimbal. The speed
+// is constant (no easing), so the motion carries straight through each hard
+// cut instead of slowing to a stop at the end of every shot.
 function cameraMove(move: Move, p: number) {
-  const t = smooth(p);
   switch (move) {
     case "in":
-      return { scale: interpolate(t, [0, 1], [1.06, 1.17]), x: 0, y: 0 };
+      return { scale: interpolate(p, [0, 1], [1.05, 1.15]), x: 0, y: 0 };
     case "out":
-      return { scale: interpolate(t, [0, 1], [1.17, 1.06]), x: 0, y: 0 };
+      return { scale: interpolate(p, [0, 1], [1.15, 1.05]), x: 0, y: 0 };
     case "left":
-      return { scale: 1.13, x: interpolate(t, [0, 1], [45, -45]), y: 0 };
+      return { scale: 1.13, x: interpolate(p, [0, 1], [50, -50]), y: 0 };
     case "right":
-      return { scale: 1.13, x: interpolate(t, [0, 1], [-45, 45]), y: 0 };
+      return { scale: 1.13, x: interpolate(p, [0, 1], [-50, 50]), y: 0 };
     case "up":
-      return { scale: 1.12, x: 0, y: interpolate(t, [0, 1], [22, -22]) };
+      return { scale: 1.12, x: 0, y: interpolate(p, [0, 1], [24, -24]) };
   }
 }
 
