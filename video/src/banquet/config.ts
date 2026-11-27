@@ -37,6 +37,12 @@ export type Shot = {
   end: number;
   move: Move;
   enter: Enter;
+  // Full-frame version only: where to frame the shot across the width,
+  // from -1 (left) through 0 (centre) to 1 (right).
+  focus?: number;
+  // Full-frame version only: use the full-width 16:9 footage instead of the
+  // centre-cropped vertical copy, for a subject far from the centre.
+  wide?: boolean;
 };
 
 // Times in banquet.mp4 are the same as in the original clip.
@@ -68,3 +74,25 @@ export const SHOTS: Shot[] = [
 ];
 
 export const TITLE_IN = b2(18) + 0.35;
+
+// The full-frame (9:16) cut. Same timing as SHOTS, reframed for a vertical
+// crop: the Ganesha close-up is framed left on the full-width footage, the
+// carpet-only walk is dropped (its beats go to the invitation board and the
+// entrance), and the dining tables are framed on the pink table.
+const byLabel = (label: string) => {
+  const s = SHOTS.find((x) => x.label === label);
+  if (!s) throw new Error(`No shot "${label}"`);
+  return s;
+};
+export const FULL_SHOTS: Shot[] = [
+  byLabel("gate reveal"),
+  byLabel("tilt to sign"),
+  byLabel("sign at sunset"),
+  byLabel("path to entrance"),
+  { ...byLabel("ganesha"), move: "left", wide: true, focus: -0.94 },
+  { ...byLabel("invitation board"), end: b1(15) },
+  { ...byLabel("entrance"), from: 11.6, rate: 1.0, start: b1(15) },
+  ...SHOTS.slice(SHOTS.findIndex((s) => s.label === "resort sign")).map((s) =>
+    s.label === "dining tables" ? { ...s, focus: 0.5 } : s,
+  ),
+];
