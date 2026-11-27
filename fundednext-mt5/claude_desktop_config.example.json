@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "metatrader": {
+      "command": "metatrader-mcp-server",
+      "args": [
+        "--login", "35526875",
+        "--password", "PUT_YOUR_MT5_PASSWORD_HERE",
+        "--server", "FundedNext-Server3",
+        "--transport", "stdio"
+      ]
+    }
+  }
+}
