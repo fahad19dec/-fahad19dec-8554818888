@@ -6,7 +6,10 @@
     "render": "remotion render Main out/video.mp4"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "5.2.6",
+    "@fontsource/teko": "5.2.6",
     "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "remotion": "4.0.547"

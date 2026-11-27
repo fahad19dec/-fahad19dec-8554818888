@@ -1,2 +1,5 @@
 node_modules/
 out/
+# Footage and music from the client upload: kept out of git
+public/*.mp4
+public/*.wav
