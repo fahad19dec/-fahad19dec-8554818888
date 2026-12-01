@@ -1,0 +1,399 @@
+{
+ "params_final": {
+  "fade": true,
+  "trend": false,
+  "absorption": false,
+  "relvol_min": 1.2,
+  "wick_min": 0.35,
+  "delta_confirm": false,
+  "regime": false,
+  "calm_max": 1.05,
+  "trend_min": 0.95,
+  "stop_buf_atr": 0.5,
+  "min_rr_fade": 0.8,
+  "fade_target": "poc",
+  "trend_rr": 2.0,
+  "be_at_r": 0.0,
+  "min_stop_pct": 0.0015,
+  "max_stop_pct": 0.012,
+  "asia": false,
+  "entry_from": 3.0,
+  "entry_to": 13.0,
+  "flat_at": 15.0,
+  "no_friday_after": 11.0,
+  "max_trades_day": 2,
+  "cost_per_oz": 0.4
+ },
+ "final": {
+  "in_sample": {
+   "trades": 63,
+   "win_rate_pct": 58.7,
+   "avg_win_R": 1.03,
+   "avg_loss_R": -0.97,
+   "expectancy_R": 0.207,
+   "profit_factor": 1.52,
+   "total_return_pct": 6.52,
+   "avg_month_pct": 0.47,
+   "max_drawdown_pct": -4.12,
+   "worst_day_pct": -0.54,
+   "worst_month_pct": -1.43,
+   "positive_months": "10/14",
+   "longest_losing_streak": 5,
+   "trades_per_month": 4.5,
+   "by_setup": {
+    "fade_long": {
+     "n": 28,
+     "win%": 50.0,
+     "expR": -0.07
+    },
+    "fade_short": {
+     "n": 35,
+     "win%": 65.7,
+     "expR": 0.429
+    }
+   }
+  },
+  "out_of_sample": {
+   "trades": 47,
+   "win_rate_pct": 57.4,
+   "avg_win_R": 1.1,
+   "avg_loss_R": -1.03,
+   "expectancy_R": 0.193,
+   "profit_factor": 1.44,
+   "total_return_pct": 4.54,
+   "avg_month_pct": 0.35,
+   "max_drawdown_pct": -2.59,
+   "worst_day_pct": -0.53,
+   "worst_month_pct": -1.57,
+   "positive_months": "8/13",
+   "longest_losing_streak": 3,
+   "trades_per_month": 3.6,
+   "by_setup": {
+    "fade_long": {
+     "n": 24,
+     "win%": 54.2,
+     "expR": 0.08
+    },
+    "fade_short": {
+     "n": 23,
+     "win%": 60.9,
+     "expR": 0.311
+    }
+   }
+  },
+  "full_period_risk_0.5": {
+   "trades": 110,
+   "win_rate_pct": 58.2,
+   "avg_win_R": 1.06,
+   "avg_loss_R": -0.99,
+   "expectancy_R": 0.201,
+   "profit_factor": 1.48,
+   "total_return_pct": 11.06,
+   "avg_month_pct": 0.41,
+   "max_drawdown_pct": -4.12,
+   "worst_day_pct": -0.54,
+   "worst_month_pct": -1.57,
+   "positive_months": "18/27",
+   "longest_losing_streak": 5,
+   "trades_per_month": 4.1,
+   "by_setup": {
+    "fade_long": {
+     "n": 52,
+     "win%": 51.9,
+     "expR": -0.001
+    },
+    "fade_short": {
+     "n": 58,
+     "win%": 63.8,
+     "expR": 0.382
+    }
+   }
+  },
+  "full_period_risk_0.75": {
+   "trades": 110,
+   "win_rate_pct": 58.2,
+   "avg_win_R": 1.06,
+   "avg_loss_R": -0.99,
+   "expectancy_R": 0.201,
+   "profit_factor": 1.48,
+   "total_return_pct": 16.59,
+   "avg_month_pct": 0.61,
+   "max_drawdown_pct": -6.18,
+   "worst_day_pct": -0.81,
+   "worst_month_pct": -2.35,
+   "positive_months": "18/27",
+   "longest_losing_streak": 5,
+   "trades_per_month": 4.1,
+   "by_setup": {
+    "fade_long": {
+     "n": 52,
+     "win%": 51.9,
+     "expR": -0.001
+    },
+    "fade_short": {
+     "n": 58,
+     "win%": 63.8,
+     "expR": 0.382
+    }
+   }
+  },
+  "full_period_risk_1.0": {
+   "trades": 110,
+   "win_rate_pct": 58.2,
+   "avg_win_R": 1.06,
+   "avg_loss_R": -0.99,
+   "expectancy_R": 0.201,
+   "profit_factor": 1.48,
+   "total_return_pct": 22.12,
+   "avg_month_pct": 0.82,
+   "max_drawdown_pct": -8.24,
+   "worst_day_pct": -1.08,
+   "worst_month_pct": -3.14,
+   "positive_months": "18/27",
+   "longest_losing_streak": 5,
+   "trades_per_month": 4.1,
+   "by_setup": {
+    "fade_long": {
+     "n": 52,
+     "win%": 51.9,
+     "expR": -0.001
+    },
+    "fade_short": {
+     "n": 58,
+     "win%": 63.8,
+     "expR": 0.382
+    }
+   }
+  },
+  "free_trial_14d_risk_0.5": {
+   "pass": 0.0,
+   "fail": 0.0,
+   "neither": 100.0,
+   "windows": 553
+  },
+  "free_trial_14d_risk_1.0": {
+   "pass": 0.0,
+   "fail": 0.0,
+   "neither": 100.0,
+   "windows": 553
+  },
+  "no_time_limit_mc": {
+   "target5.0_risk0.5": {
+    "pass_pct": 99.9,
+    "fail_pct": 0.1,
+    "median_trades_to_target": 41
+   },
+   "target5.0_risk0.75": {
+    "pass_pct": 99.1,
+    "fail_pct": 0.9,
+    "median_trades_to_target": 25
+   },
+   "target5.0_risk1.0": {
+    "pass_pct": 97.5,
+    "fail_pct": 2.5,
+    "median_trades_to_target": 18
+   },
+   "target8.0_risk0.5": {
+    "pass_pct": 99.8,
+    "fail_pct": 0.1,
+    "median_trades_to_target": 70
+   },
+   "target8.0_risk0.75": {
+    "pass_pct": 99.0,
+    "fail_pct": 1.0,
+    "median_trades_to_target": 44
+   },
+   "target8.0_risk1.0": {
+    "pass_pct": 97.0,
+    "fail_pct": 3.0,
+    "median_trades_to_target": 31
+   }
+  }
+ },
+ "conservative_delta": {
+  "in_sample": {
+   "trades": 38,
+   "win_rate_pct": 63.2,
+   "avg_win_R": 0.89,
+   "avg_loss_R": -0.93,
+   "expectancy_R": 0.219,
+   "profit_factor": 1.64,
+   "total_return_pct": 4.15,
+   "avg_month_pct": 0.3,
+   "max_drawdown_pct": -2.18,
+   "worst_day_pct": -0.53,
+   "worst_month_pct": -1.02,
+   "positive_months": "8/14",
+   "longest_losing_streak": 4,
+   "trades_per_month": 2.7,
+   "by_setup": {
+    "fade_long": {
+     "n": 19,
+     "win%": 63.2,
+     "expR": 0.134
+    },
+    "fade_short": {
+     "n": 19,
+     "win%": 63.2,
+     "expR": 0.303
+    }
+   }
+  },
+  "out_of_sample": {
+   "trades": 22,
+   "win_rate_pct": 59.1,
+   "avg_win_R": 1.11,
+   "avg_loss_R": -1.02,
+   "expectancy_R": 0.235,
+   "profit_factor": 1.56,
+   "total_return_pct": 2.59,
+   "avg_month_pct": 0.2,
+   "max_drawdown_pct": -1.53,
+   "worst_day_pct": -0.52,
+   "worst_month_pct": -1.02,
+   "positive_months": "8/12",
+   "longest_losing_streak": 3,
+   "trades_per_month": 1.7,
+   "by_setup": {
+    "fade_long": {
+     "n": 12,
+     "win%": 50.0,
+     "expR": 0.051
+    },
+    "fade_short": {
+     "n": 10,
+     "win%": 70.0,
+     "expR": 0.456
+    }
+   }
+  },
+  "full_period_risk_0.5": {
+   "trades": 60,
+   "win_rate_pct": 61.7,
+   "avg_win_R": 0.96,
+   "avg_loss_R": -0.96,
+   "expectancy_R": 0.225,
+   "profit_factor": 1.61,
+   "total_return_pct": 6.74,
+   "avg_month_pct": 0.25,
+   "max_drawdown_pct": -2.18,
+   "worst_day_pct": -0.53,
+   "worst_month_pct": -1.02,
+   "positive_months": "16/26",
+   "longest_losing_streak": 4,
+   "trades_per_month": 2.2,
+   "by_setup": {
+    "fade_long": {
+     "n": 31,
+     "win%": 58.1,
+     "expR": 0.102
+    },
+    "fade_short": {
+     "n": 29,
+     "win%": 65.5,
+     "expR": 0.356
+    }
+   }
+  },
+  "full_period_risk_0.75": {
+   "trades": 60,
+   "win_rate_pct": 61.7,
+   "avg_win_R": 0.96,
+   "avg_loss_R": -0.96,
+   "expectancy_R": 0.225,
+   "profit_factor": 1.61,
+   "total_return_pct": 10.11,
+   "avg_month_pct": 0.37,
+   "max_drawdown_pct": -3.26,
+   "worst_day_pct": -0.79,
+   "worst_month_pct": -1.53,
+   "positive_months": "16/26",
+   "longest_losing_streak": 4,
+   "trades_per_month": 2.2,
+   "by_setup": {
+    "fade_long": {
+     "n": 31,
+     "win%": 58.1,
+     "expR": 0.102
+    },
+    "fade_short": {
+     "n": 29,
+     "win%": 65.5,
+     "expR": 0.356
+    }
+   }
+  },
+  "full_period_risk_1.0": {
+   "trades": 60,
+   "win_rate_pct": 61.7,
+   "avg_win_R": 0.96,
+   "avg_loss_R": -0.96,
+   "expectancy_R": 0.225,
+   "profit_factor": 1.61,
+   "total_return_pct": 13.48,
+   "avg_month_pct": 0.5,
+   "max_drawdown_pct": -4.35,
+   "worst_day_pct": -1.06,
+   "worst_month_pct": -2.04,
+   "positive_months": "16/26",
+   "longest_losing_streak": 4,
+   "trades_per_month": 2.2,
+   "by_setup": {
+    "fade_long": {
+     "n": 31,
+     "win%": 58.1,
+     "expR": 0.102
+    },
+    "fade_short": {
+     "n": 29,
+     "win%": 65.5,
+     "expR": 0.356
+    }
+   }
+  },
+  "free_trial_14d_risk_0.5": {
+   "pass": 0.0,
+   "fail": 0.0,
+   "neither": 100.0,
+   "windows": 553
+  },
+  "free_trial_14d_risk_1.0": {
+   "pass": 0.0,
+   "fail": 0.0,
+   "neither": 100.0,
+   "windows": 553
+  },
+  "no_time_limit_mc": {
+   "target5.0_risk0.5": {
+    "pass_pct": 100.0,
+    "fail_pct": 0.0,
+    "median_trades_to_target": 39
+   },
+   "target5.0_risk0.75": {
+    "pass_pct": 99.8,
+    "fail_pct": 0.2,
+    "median_trades_to_target": 25
+   },
+   "target5.0_risk1.0": {
+    "pass_pct": 99.0,
+    "fail_pct": 1.0,
+    "median_trades_to_target": 17
+   },
+   "target8.0_risk0.5": {
+    "pass_pct": 100.0,
+    "fail_pct": 0.0,
+    "median_trades_to_target": 65
+   },
+   "target8.0_risk0.75": {
+    "pass_pct": 99.8,
+    "fail_pct": 0.2,
+    "median_trades_to_target": 41
+   },
+   "target8.0_risk1.0": {
+    "pass_pct": 98.8,
+    "fail_pct": 1.1,
+    "median_trades_to_target": 30
+   }
+  }
+ }
+}
