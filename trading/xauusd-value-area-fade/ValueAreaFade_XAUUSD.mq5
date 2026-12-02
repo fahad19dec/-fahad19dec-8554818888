@@ -10,6 +10,8 @@
 //|  - delta (optional): the signal bar's estimated delta must agree |
 //| Absorption and gamma filters were tested and did not help.       |
 //|                                                                  |
+//| WARNING: a 9-year XAUUSD backtest (2017-2025) shows this strategy |
+//| LOSES money (PF 0.70). Do not trade it. See STRATEGY.md.          |
 //| See STRATEGY.md for the rules, the backtest and its limits.      |
 //| Not financial advice. Run it on a demo / in the Strategy Tester  |
 //| before any real or funded account.                               |

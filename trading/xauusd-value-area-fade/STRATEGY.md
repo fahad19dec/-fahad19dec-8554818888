@@ -5,6 +5,31 @@ A day-trading strategy for gold, built from the five order-flow concepts in
 absorption, delta, balance/imbalance, gamma levels), then tested on 27 months
 of gold data. Only the parts that held up in testing are kept.
 
+> **⚠️ Update, 2 December 2026: do not trade this strategy.**
+>
+> The results further down came from gold *futures* data (2024–2026). Running
+> the exact same code on 9 years of *spot XAUUSD* 5-minute data with tick
+> volume (2017–2025, the same kind of data as an MT5 account) shows it
+> **loses money**:
+>
+> | | Trades | Win rate | Avg per trade | Profit factor |
+> |---|---|---|---|---|
+> | Main version | 560 | 41.6% | −0.16R | 0.70 |
+> | Conservative (delta) | 345 | 40.6% | −0.18R | 0.66 |
+>
+> The main version made money in only 1 of 9 years (2025: +0.17R per trade).
+> The 2024–2026 result was a feature of that period and data source, not a
+> lasting edge.
+>
+> An intraday rebuild on 15-minute signals also failed on 2017–2021. It
+> tested fades and breakouts at the prior day's value area, the Asian-session
+> value area and the New York initial balance. All six setups lost money after
+> costs (profit factor 0.64–0.80), so none went on to the 2022–2025 test.
+> Gold's intraday momentum and time-of-day drift were also checked and are too
+> small or too unstable to trade after costs.
+>
+> See "9-year XAUUSD check" at the end of this file.
+
 **Not financial advice.** This is a backtest of past data with the
 assumptions listed below. It does not predict future results. Run it on a demo
 account or in the MT5 Strategy Tester before any real or funded account.
@@ -205,3 +230,43 @@ python3 backtest/final.py backtest data/gc_1h.csv results
 
 Yahoo only serves the last 730 days of hourly data, so a later run covers a
 later window and its numbers will differ slightly.
+
+## 9-year XAUUSD check (added 2 December 2026)
+
+Data: XAUUSD 5-minute bars with tick volume, January 2017 to 1 December 2025,
+from the `emjeh/xauusddatam5` dataset on Hugging Face. It's in MT5 server time
+(GMT+2/+3), the same as FundedNext. Costs were $0.40/oz per round trip.
+
+### The hourly strategy above, same code, by year
+
+| Year | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|---|---|---|---|
+| Trades | 58 | 64 | 64 | 57 | 61 | 63 | 73 | 76 | 41 |
+| Win rate | 32.8% | 50.0% | 48.4% | 35.1% | 47.5% | 38.1% | 37.0% | 38.2% | 51.2% |
+| Avg R | −0.33 | +0.01 | −0.01 | −0.33 | −0.04 | −0.26 | −0.25 | −0.25 | +0.17 |
+
+### Intraday rebuild (15-minute signals), training years 2017–2021
+
+| Setup | Trades | Per month | Win rate | Avg R | Profit factor |
+|---|---|---|---|---|---|
+| Prior-day value area: fade | 497 | 8.3 | 39.6% | −0.24 | 0.64 |
+| Prior-day value area: breakout | 782 | 13.0 | 42.3% | −0.12 | 0.80 |
+| Asian value area: fade | 349 | 5.8 | 48.4% | −0.18 | 0.70 |
+| Asian value area: breakout | 1,403 | 23.4 | 40.0% | −0.16 | 0.74 |
+| NY initial balance: fade | 320 | 5.3 | 47.2% | −0.14 | 0.75 |
+| NY initial balance: breakout | 753 | 12.6 | 42.9% | −0.10 | 0.77 |
+
+The prior-day fade is still negative with zero costs (−0.04R per trade over
+2017–2025). That means it isn't just costs: there's no edge.
+
+### Other intraday effects
+
+- **Intraday momentum** (does the move to 10:00 New York predict the move from
+  10:00 to 15:00?): the correlation flips sign by year. The two moves go the
+  same way only 45–57% of the time.
+- **Time-of-day drift:** the average move in most hours is a few cents, under
+  the $0.40 cost of a trade, and its direction changes between 2017–2021 and
+  2022–2025.
+
+Code for these checks: `backtest/intraday.py`, `backtest/same_code.py`,
+`backtest/to_hourly.py`, `backtest/intra_explore.py`, `backtest/intra_diag.py`.
