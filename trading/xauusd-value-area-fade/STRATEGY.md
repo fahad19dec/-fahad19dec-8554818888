@@ -270,3 +270,41 @@ The prior-day fade is still negative with zero costs (−0.04R per trade over
 
 Code for these checks: `backtest/intraday.py`, `backtest/same_code.py`,
 `backtest/to_hourly.py`, `backtest/intra_explore.py`, `backtest/intra_diag.py`.
+
+## Attempt to make it profitable (added 2 December 2026)
+
+Goal: adjust the intraday system until it makes money, without curve-fitting.
+The 9 years were split into three blocks:
+
+- **2017–2020:** choose settings here.
+- **2021–2022:** confirm them here.
+- **2023–2025:** a final test, run only if something passed both.
+
+The main adjustment was a **trend filter**, the bigger auction in Auction
+Market Theory terms: trade longs only when gold is above its 20-, 50- or
+100-day average, and shorts only below. It was applied to four setups:
+
+1. Asian-range breakout
+2. NY initial-balance breakout
+3. Breakout above or below the prior day's value area
+4. Reclaim of the prior day's value area
+
+Each ran with four profit targets (1.5R, 2R, 3R, or hold to 15:00 New York),
+for 64 combinations plus a benchmark: simply holding in the trend direction
+from 03:00 to 15:00 New York.
+
+**Result: nothing passed.**
+
+- **No setting made money in 2017–2020.** All 64 combinations had a negative
+  average result per trade, and so did the benchmark. The final test was
+  never run.
+- **Initial-balance breakouts were the only near-miss.** With a trend filter
+  they were profitable in 2021–2022 (profit factor 1.14–1.49), but they lost
+  in every one of the four 2017–2020 years. Choosing them on the strength of
+  those two years would be curve-fitting.
+- **There's no edge before costs either.** With zero trading costs the setups
+  average between −0.01R and +0.05R per trade. At $0.20/oz, half the assumed
+  cost, every one loses money.
+
+Full results: `results/grid2_results.csv`. Code: `backtest/intraday2.py`,
+`backtest/grid2.py`.
