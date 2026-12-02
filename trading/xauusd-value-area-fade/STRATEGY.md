@@ -17,7 +17,7 @@ of gold data. Only the parts that held up in testing are kept.
 > | Main version | 560 | 41.6% | −0.16R | 0.70 |
 > | Conservative (delta) | 345 | 40.6% | −0.18R | 0.66 |
 >
-> The main version made money in only 1 of 9 years (2025: +0.17R per trade).
+> The main version ended only 2 of 9 years in profit: 2025 (+0.17R per trade) and 2018, which was close to breakeven (+0.9R for the whole year).
 > The 2024–2026 result was a feature of that period and data source, not a
 > lasting edge.
 >
